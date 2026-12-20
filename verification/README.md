@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `7b8a4dea3ae6542479d8e686d96edd5e897fe1e1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `7d032fa1b22a0f7b2ab4da20e2256315cd63f205`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为受限 Liquid 模板渲染器，支持 {{ var }}、管道过滤器 (upcase/downcase/size) 与 {% assign k = v %}，严格拒绝未知过滤器与超限输出。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 3 个，为假的有 13 个。
 - 输入边界为覆盖合法/未知过滤器、assign 局部变量、未闭合标签与预算限制共 32 组样本。
