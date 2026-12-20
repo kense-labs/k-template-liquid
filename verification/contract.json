@@ -1,0 +1,8 @@
+{
+  "scope": "受限 Liquid 模板渲染器，支持 {{ var }}、管道过滤器 (upcase/downcase/size) 与 {% assign k = v %}，严格拒绝未知过滤器与超限输出。",
+  "domain": "覆盖合法/未知过滤器、assign 局部变量、未闭合标签与预算限制共 32 组样本。",
+  "mutant": [
+    "if flt != \"upcase\" && flt != \"downcase\" && flt != \"trim\" {",
+    "if flt == \"never_unknown\" {"
+  ]
+}
