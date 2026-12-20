@@ -1,4 +1,4 @@
-namespace core;
+namespace template_liquid_core;
 
 import std;
 

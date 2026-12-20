@@ -1,7 +1,7 @@
 namespace template_liquid;
 
 import std;
-import .internal.core;
+import .internal.template_liquid_core;
 
 struct LiquidVar {
     key: u8[..31] = "",
@@ -69,7 +69,7 @@ fn render_liquid(tpl: const u8[:], env: LiquidEnv&, max_out: i64, out: LiquidOut
                 if flt != "upcase" && flt != "downcase" && flt != "trim" {
                     return 2;
                 }
-                core::apply_pipe(v, flt, buf);
+                template_liquid_core::apply_pipe(v, flt, buf);
                 flt_cnt += 1;
             } else {
                 buf.append(v);
