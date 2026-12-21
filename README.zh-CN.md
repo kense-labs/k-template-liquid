@@ -8,7 +8,7 @@
 
 ## 功能简介
 
-受限 Liquid 模板渲染器，支持 {{ var }}、管道过滤器 (upcase/downcase/size) 与 {% assign k = v %}，严格拒绝未知过滤器与超限输出。
+受限 Liquid 模板渲染器，支持 `{{ var }}`、管道过滤器（`upcase`/`downcase`/`trim`/`strip`/`escape`/`size`）、`{% assign k = v %}`，并提供 `validate_liquid`、`has_var`、`clear_env` 与严格输出预算控制。
 
 ## 架构设计
 

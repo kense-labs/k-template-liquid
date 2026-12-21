@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Overview
 
-受限 Liquid 模板渲染器，支持 {{ var }}、管道过滤器 (upcase/downcase/size) 与 {% assign k = v %}，严格拒绝未知过滤器与超限输出。
+Restricted Liquid template renderer supporting `{{ var }}`, pipe filters (`upcase`/`downcase`/`trim`/`strip`/`escape`/`size`), `{% assign k = v %}`, `validate_liquid`, `has_var`, `clear_env`, and strict output budgets.
 
 ## Architecture
 

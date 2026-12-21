@@ -28,4 +28,11 @@ fn main() {
             }
         }
     }
+    var env2 = template_liquid::LiquidEnv { .. };
+    assert(template_liquid::set_var(env2, "h", "<a>"));
+    var o2 = template_liquid::LiquidOut { .. };
+    let rc2 = template_liquid::render_liquid("{{ h | escape }}:{{ h | size }}", env2, 64, o2);
+    let vok = template_liquid::validate_liquid("{{ h | strip }}") == 0 && template_liquid::has_var(env2, "h");
+    template_liquid::clear_env(env2);
+    law(idx, true, rc2 == 0, o2.text[..] == "&lt;a&gt;:3" && vok && !template_liquid::has_var(env2, "h"));
 }

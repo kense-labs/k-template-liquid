@@ -3,8 +3,13 @@
 建议导入名为 `template_liquid`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-render_liquid(input, options) -> Result
-liquid_diagnostic(error) -> Diagnostic
+set_var(env: LiquidEnv&, k: const u8[:], v: const u8[:]) -> bool
+get_var(env: LiquidEnv&, k: const u8[:]) -> const u8[:]
+has_var(env: LiquidEnv&, k: const u8[:]) -> bool
+clear_env(env: LiquidEnv&)
+validate_liquid(tpl: const u8[:]) -> i64
+render_liquid(tpl: const u8[:], env: LiquidEnv&, max_out: i64, out: LiquidOut&) -> i64
+liquid_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

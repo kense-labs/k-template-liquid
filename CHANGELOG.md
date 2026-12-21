@@ -2,6 +2,18 @@
 
 All notable changes to `k-template-liquid` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `strip`, `escape`, and `size` pipe filters in `render_liquid`.
+- Added `clear_env`, `has_var`, and `validate_liquid`.
+
+### Fixed
+- Fixed `set_var` to allow updating an existing key when `env.count == 16`.
+
+### Changed
+- Replaced heap output buffer with stack-allocated `u8[..255]` and direct delimiter scanning.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

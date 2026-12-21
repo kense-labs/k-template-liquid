@@ -19,5 +19,15 @@ fn main() {
     assert(out.text[..] == "[  kense  ][KeNsE]" && out.filters_applied == 2);
     assert(template_liquid::render_liquid("{% unknown %}", env, 128, out) == 1);
     assert(template_liquid::liquid_diagnostic(3) == "budget_exceeded");
+
+    // New filters (strip, escape, size), has_var, validate_liquid, clear_env
+    assert(template_liquid::has_var(env, "name") && !template_liquid::has_var(env, "nope"));
+    assert(template_liquid::set_var(env, "html", "<a>"));
+    assert(template_liquid::render_liquid("{{ html | escape }}:{{ html | size }}:{{ name | strip }}", env, 128, out) == 0);
+    assert(out.text[..] == "&lt;a&gt;:3:KeNsE" && out.filters_applied == 3);
+    assert(template_liquid::validate_liquid("{% assign a = 1 %}{{ a | upcase }}") == 0);
+    assert(template_liquid::validate_liquid("{{ a | nope }}") == 2);
+    template_liquid::clear_env(env);
+    assert(!template_liquid::has_var(env, "name"));
     print("E2E OK");
 }
