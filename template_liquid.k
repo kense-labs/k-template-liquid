@@ -18,32 +18,32 @@ struct LiquidOut {
     filters_applied: i64       = 0,
 }
 
-fn liquid_diagnostic(rc: i64) -> const u8[:] {
+inline fn liquid_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unclosed_tag"; }
     if rc == 2 { return "unknown_filter"; }
     return "budget_exceeded";
 }
 
-fn set_var(env: LiquidEnv&, k: const u8[:], v: const u8[:]) -> bool {
+inline fn set_var(env: LiquidEnv&, k: const u8[:], v: const u8[:]) -> bool {
     if env.count >= 16 || k.len == 0 || k.len > 31 || v.len > 63 {
         return false;
     }
     for i in env.count {
-        if env.vars[i].key[..] == k {
+        if env.vars[(i) & 15].key[..] == k {
             env.vars[i].val = v;
             return true;
         }
     }
-    env.vars[env.count] = LiquidVar { key: k, val: v };
+    env.vars[(env.count) & 15] = LiquidVar { key: k, val: v };
     env.count += 1;
     return true;
 }
 
-fn get_var(env: LiquidEnv&, k: const u8[:]) -> const u8[:] {
+inline fn get_var(env: LiquidEnv&, k: const u8[:]) -> const u8[:] {
     for i in env.count {
-        if env.vars[i].key[..] == k {
-            return env.vars[i].val[..];
+        if env.vars[(i) & 15].key[..] == k {
+            return env.vars[(i) & 15].val[..];
         }
     }
     return "";
@@ -57,10 +57,10 @@ fn render_liquid(tpl: const u8[:], env: LiquidEnv&, max_out: i64, out: LiquidOut
     var p:       i64     = 0;
 
     while p < tpl.len {
-        if starts_with(tpl[p..], "{{") {
-            let rel = find(tpl[p + 2..], "}}");
+        if starts_with(template_liquid_core::_k_sub(tpl[..], p, tpl.len), "{{") {
+            let rel = find(template_liquid_core::_k_sub(tpl[..], p + 2, tpl.len), "}}");
             if rel < 0 { return 1; }
-            let expr = trim(tpl[p + 2..p + 2 + rel]);
+            let expr = trim(template_liquid_core::_k_sub(tpl[..], p + 2, p + 2 + rel));
             p = p + 4 + rel;
             let var_raw, flt_raw, has_pipe = split_once(expr, '|');
             let v = get_var(local, trim(var_raw));
@@ -76,9 +76,9 @@ fn render_liquid(tpl: const u8[:], env: LiquidEnv&, max_out: i64, out: LiquidOut
             }
             if buf.len > max_out || buf.len > 255 { return 3; }
         } else if starts_with(tpl[p..], "{%") {
-            let rel = find(tpl[p + 2..], "%}");
+            let rel = find(template_liquid_core::_k_sub(tpl[..], p + 2, tpl.len), "%}");
             if rel < 0 { return 1; }
-            let stmt = trim(tpl[p + 2..p + 2 + rel]);
+            let stmt = trim(template_liquid_core::_k_sub(tpl[..], p + 2, p + 2 + rel));
             p = p + 4 + rel;
             if starts_with(stmt, "assign ") {
                 let lhs, rhs, ok = split_once(stmt[7..], '=');
