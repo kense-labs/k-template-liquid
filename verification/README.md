@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `6ef2b2de869f7bda62cdc28d7f84b3baa13d4c5c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `6322cfc7d3e6e65349f800bd66babfd22fc69581`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为受限 Liquid 模板渲染器，支持 {{ var }}、管道过滤器 (upcase/downcase/size) 与 {% assign k = v %}，严格拒绝未知过滤器与超限输出。
-- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 3 个，为假的有 13 个。
+- [独立判据及枚举](model.k) 生成 17 个观察值，期望为真的有 4 个，为假的有 13 个。
 - 输入边界为覆盖合法/未知过滤器、assign 局部变量、未闭合标签与预算限制共 32 组样本。
-- 契约文件 SHA-256 为 `3bfc39a16f45b5019940328de52b8162f1accc02600d3eef65ca163a4f10f93b`。
+- 契约文件 SHA-256 为 `ad3ba0c5a0ccc935394de50963851df4f37b548588442ba6f88a780f75aa0ad5`。
 
 ## 结果
 
 ```text
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
-VERDICT: PASS
 states: 33 generated, 17 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=16 Evaluate=16
+VERDICT: PASS
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if flt != "upcase" && flt != "downcase" && flt != "trim" {` 改为 `if flt == "never_unknown" {` 后，第 15 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `return flt == "upcase" || flt == "downcase" || flt == "trim" || flt == "strip" || flt == "escape" || flt == "size";` 改为 `return true || flt == "upcase" || flt == "downcase" || flt == "trim" || flt == "strip" || flt == "escape" || flt == "size";` 后，第 15 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
